@@ -1,7 +1,9 @@
-<?php
+use App\Http\Controllers\ReviewController;
 
-use Illuminate\Support\Facades\Route;
+Route::get('/ulasan', [ReviewController::class, 'index'])->name('reviews.index');
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('auth')->group(function () {
+    Route::get('/bookings/{booking}/ulasan', [ReviewController::class, 'create'])->name('reviews.create');
+    Route::post('/bookings/{booking}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
