@@ -57,6 +57,7 @@
         <div>
             <a href="/">Beranda</a>
             <a href="{{ route('shop-profile.edit') }}">Profil UMKM</a>
+            <a href="{{ route('bookings.index') }}">Booking</a>
         </div>
     </nav>
 
