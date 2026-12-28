@@ -1,13 +1,16 @@
-<?php
+use App\Http\Controllers\ReviewController;
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ShopProfileController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ServiceController;
+Route::get('/ulasan', [ReviewController::class, 'index'])->name('reviews.index');
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('auth')->group(function () {
+    Route::get('/bookings/{booking}/ulasan', [ReviewController::class, 'create'])->name('reviews.create');
+    Route::post('/bookings/{booking}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 Route::get('/shop-profile', [ShopProfileController::class, 'edit'])->name('shop-profile.edit');
