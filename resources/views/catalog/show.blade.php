@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $service->name }}</title>
+@extends('layouts.app')
+
+@section('title', $service->name . ' - JasaKita.')
+
+@push('styles')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-<div class="container py-5">
+@endpush
+
+@section('content')
+<div class="container py-2" style="max-width: 1140px;">
     <a href="{{ route('catalog.index') }}" class="btn btn-outline-secondary mb-4">&larr; Kembali ke Katalog</a>
 
     <div class="card shadow-sm border-0 mb-4">
@@ -22,8 +22,8 @@
                 @endif
             </div>
             <div class="col-md-7">
-                <div class="card-body p-4">
-                    <span class="badge bg-info text-dark mb-2">{{ $service->category->name }}</span>
+                <div class="card-body p-4 d-flex flex-column h-100">
+                    <span class="badge bg-info text-dark align-self-start mb-2">{{ $service->category->name }}</span>
                     <h2 class="fw-bold">{{ $service->name }}</h2>
                     <p class="text-warning fw-semibold mb-2">
                         ★ {{ number_format($service->reviews->avg('rating') ?? 0, 1) }} / 5.0
@@ -31,7 +31,13 @@
                     </p>
                     <h3 class="text-primary fw-bold mb-3">Rp {{ number_format($service->price, 0, ',', '.') }}</h3>
                     <p class="mb-2"><strong>Estimasi Pengerjaan:</strong> {{ $service->estimated_duration ?? '-' }}</p>
-                    <p class="text-muted">{{ $service->description ?? 'Tidak ada deskripsi tambahan.' }}</p>
+                    <p class="text-muted mb-4">{{ $service->description ?? 'Tidak ada deskripsi tambahan.' }}</p>
+
+                    <div class="mt-auto">
+                        <a href="{{ route('bookings.create', ['service_id' => $service->id]) }}" class="btn btn-primary btn-lg px-4">
+                            Booking Jasa Ini
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -57,5 +63,4 @@
         </div>
     </div>
 </div>
-</body>
-</html>
+@endsection

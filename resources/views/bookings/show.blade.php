@@ -319,7 +319,11 @@
             @else
                 <div class="alert-warning">
                     Nomor WhatsApp toko belum diatur atau tidak valid di Profil UMKM.
-                    <a href="{{ route('shop-profile.edit') }}">Lengkapi di sini</a> agar tombol checkout WhatsApp aktif.
+                    @if(auth()->check() && auth()->user()->role === 'admin')
+                        <a href="{{ route('shop-profile.edit') }}">Lengkapi di sini</a> agar tombol checkout WhatsApp aktif.
+                    @else
+                        Silakan hubungi admin untuk informasi lebih lanjut.
+                    @endif
                 </div>
             @endif
         </div>
@@ -332,7 +336,8 @@
                 </div>
             @else
                 <div class="action-row">
-                    @if ($nextStatus !== null)
+                    {{-- Tombol konfirmasi / ubah progres hanya tampil untuk Owner (Admin) --}}
+                    @if (auth()->check() && auth()->user()->role === 'admin' && $nextStatus !== null)
                         <form action="{{ route('bookings.update-status', $booking) }}" method="POST">
                             @csrf
                             @method('PATCH')
@@ -358,6 +363,12 @@
                         </form>
                     @endif
                 </div>
+
+                @if (!auth()->check() || auth()->user()->role !== 'admin')
+                    <div class="helper">
+                        Menunggu konfirmasi dari Owner. Anda dapat membatalkan pesanan selama status belum selesai.
+                    </div>
+                @endif
             @endif
         </div>
     </div>

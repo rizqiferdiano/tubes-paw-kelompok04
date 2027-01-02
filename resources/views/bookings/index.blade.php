@@ -250,7 +250,12 @@
                                 </td>
                                 <td>
                                     <a href="{{ route('bookings.show', $booking) }}" class="btn-link">Detail</a>
+                                    @if ($booking->status === 'selesai')
+                                    <br>
+                                        <a href="{{ route('reviews.create', $booking->id) }}" class="btn-link" style="color: #059669;">Beri Ulasan</a>
+                                    @endif
                                 </td>
+
                             </tr>
                         @endforeach
                     </tbody>
